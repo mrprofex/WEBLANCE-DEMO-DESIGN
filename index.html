@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Webslance | Professional No-Code AI Website Builder</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Geist:wght@500;600&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#dae2fd",
+                        "surface-variant": "#1a2236",
+                        "surface-container-high": "#0f172a",
+                        "tertiary-container": "#004e5c",
+                        "error": "#ffb4ab",
+                        "on-secondary-container": "#c9aeff",
+                        "primary-container": "#2563eb",
+                        "secondary": "#d2bbff",
+                        "surface-container": "#0f172a",
+                        "on-surface": "#dae2fd",
+                        "on-background": "#dae2fd",
+                        "on-tertiary-container": "#d7f6ff",
+                        "surface-tint": "#b4c5ff",
+                        "surface-container-lowest": "#020617",
+                        "outline-variant": "rgba(255, 255, 255, 0.1)",
+                        "background": "#020617",
+                        "secondary-container": "#6001d1",
+                        "outline": "#434655",
+                        "secondary-fixed": "#eaddff",
+                        "surface-bright": "#1e293b",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "surface-dim": "#020617",
+                        "on-error": "#690005",
+                        "inverse-on-surface": "#283044",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "inverse-primary": "#0053db",
+                        "on-secondary": "#3f008e",
+                        "tertiary-fixed-dim": "#4cd7f6",
+                        "on-tertiary": "#003640",
+                        "on-tertiary-fixed-variant": "#004e5c",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-primary": "#002a78",
+                        "tertiary": "#4cd7f6",
+                        "on-primary-container": "#eeefff",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-fixed": "#25005a",
+                        "surface": "#020617",
+                        "surface-container-highest": "#1e293b",
+                        "primary-fixed": "#dbe1ff",
+                        "primary": "#b4c5ff",
+                        "on-surface-variant": "#94a3b8",
+                        "error-container": "#93000a",
+                        "tertiary-fixed": "#acedff",
+                        "on-tertiary-fixed": "#001f26",
+                        "on-primary-fixed": "#00174b",
+                        "surface-container-low": "#0b1326"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem",
+                        "xl": "1rem",
+                        "2xl": "1.5rem",
+                        "3xl": "2rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "container-max": "1200px",
+                        "xl": "64px",
+                        "lg": "32px",
+                        "xs": "4px",
+                        "unit": "4px",
+                        "md": "20px",
+                        "gutter": "24px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "headline-lg": ["Inter", "sans-serif"],
+                        "display-lg": ["Inter", "sans-serif"],
+                        "label-md": ["Geist", "sans-serif"],
+                        "display-sm": ["Inter", "sans-serif"],
+                        "label-sm": ["Geist", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #020617;
+            color: #dae2fd;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+            background: rgba(15, 23, 42, 0.5);
+            transform: translateY(-4px);
+        }
+
+        .ai-gradient-text {
+            background: linear-gradient(135deg, #b4c5ff 0%, #4cd7f6 50%, #d2bbff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .primary-gradient-btn {
+            background: linear-gradient(135deg, #2563eb 0%, #6001d1 100%);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .primary-gradient-btn:hover {
+            box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.4);
+            transform: scale(1.05) translateY(-2px);
+        }
+
+        .primary-gradient-btn:active {
+            transform: scale(0.95);
+        }
+
+        .glow-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: .6;
+                transform: scale(1.1);
+            }
+        }
+
+        .timeline-line {
+            background: linear-gradient(to bottom, transparent, #2563eb, #6001d1, transparent);
+        }
+
+        .tight-tracking {
+            letter-spacing: -0.03em;
+        }
+
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            transform: translateY(-1px);
+        }
+
+        .interactive-btn {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .interactive-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .interactive-btn:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+
+<body class="bg-background">
+    <!-- Top Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-background/60 backdrop-blur-2xl border-b border-white/5">
+        <div class="max-w-container-max mx-auto flex items-center justify-between px-lg py-md">
+            <div class="flex items-center gap-sm cursor-pointer hover:opacity-80 transition-opacity">
+                <span class="material-symbols-outlined text-primary text-3xl"
+                    style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                <span class="font-bold text-2xl tight-tracking text-on-background">Webslance</span>
+            </div>
+            <div class="hidden lg:flex items-center gap-xl">
+                <a class="nav-link text-primary font-semibold" href="#">Home</a>
+                <a class="nav-link text-on-surface-variant hover:text-primary font-medium text-sm"
+                    href="#features">Features</a>
+                <a class="nav-link text-on-surface-variant hover:text-primary font-medium text-sm"
+                    href="#marketplace">Marketplace</a>
+                <a class="nav-link text-on-surface-variant hover:text-primary font-medium text-sm"
+                    href="#pricing">Pricing</a>
+                <a class="nav-link text-secondary hover:text-secondary-fixed-dim font-semibold text-sm flex items-center gap-1"
+                    href="become-a-seller.html">
+                    <span class="material-symbols-outlined text-sm">storefront</span>
+                    Become a Seller
+                </a>
+            </div>
+            <div class="flex items-center gap-md">
+                <button
+                    class="hidden sm:block text-on-surface-variant hover:text-primary font-medium text-sm transition-colors cursor-pointer active:scale-95">Login</button>
+                <button
+                    class="primary-gradient-btn interactive-btn px-6 py-2.5 rounded-full text-white font-semibold text-sm">Get
+                    Started</button>
+                <!-- Mobile Menu Button -->
+                <button class="lg:hidden text-white cursor-pointer active:scale-90 transition-transform"
+                    id="mobile-menu-toggle">
+                    <span class="material-symbols-outlined text-3xl">menu</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <!-- Mobile Drawer (Initially Hidden) -->
+    <div class="fixed inset-0 z-[60] transform translate-x-full transition-transform duration-500 lg:hidden"
+        id="mobile-drawer">
+        <div class="absolute inset-0 bg-background/95 backdrop-blur-3xl flex flex-col p-8">
+            <div class="flex justify-between items-center mb-12">
+                <div class="flex items-center gap-sm">
+                    <span class="material-symbols-outlined text-primary text-3xl"
+                        style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                    <span class="font-bold text-2xl text-on-background">Webslance</span>
+                </div>
+                <button class="text-white cursor-pointer" id="close-drawer">
+                    <span class="material-symbols-outlined text-3xl">close</span>
+                </button>
+            </div>
+            <div class="flex flex-col gap-8 text-2xl font-bold">
+                <a class="text-primary mobile-nav-link" href="#">Home</a>
+                <a class="text-on-surface-variant mobile-nav-link" href="#features">Features</a>
+                <a class="text-on-surface-variant mobile-nav-link" href="#marketplace">Marketplace</a>
+                <a class="text-on-surface-variant mobile-nav-link" href="#pricing">Pricing</a>
+                <a class="text-secondary mobile-nav-link flex items-center gap-2" href="#seller">
+                    <span class="material-symbols-outlined">storefront</span>
+                    Become a Seller
+                </a>
+            </div>
+            <div class="mt-auto space-y-4">
+                <button
+                    class="w-full py-4 border border-white/10 rounded-2xl font-bold text-white interactive-btn">Login</button>
+                <button class="w-full primary-gradient-btn py-4 rounded-2xl font-bold text-white interactive-btn">Get
+                    Started</button>
+            </div>
+        </div>
+    </div>
+    <main class="mt-20">
+        <!-- Hero Section -->
+        <section class="relative min-h-[85vh] flex items-center py-24 overflow-hidden">
+            <div
+                class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-[radial-gradient(circle_at_50%_-20%,rgba(37,99,235,0.15)_0%,transparent_50%)] pointer-events-none">
+            </div>
+            <div
+                class="max-w-container-max mx-auto px-lg grid grid-cols-1 lg:grid-cols-2 gap-xl items-center relative z-10">
+                <div class="flex flex-col space-y-8">
+                    <div
+                        class="inline-flex items-center gap-2 bg-white/5 px-4 py-1.5 rounded-full border border-white/10 w-fit backdrop-blur-xl">
+                        <span class="w-2 h-2 bg-tertiary rounded-full glow-pulse"></span>
+                        <span class="text-xs font-semibold text-tertiary uppercase tracking-wider">AI Layout Engine
+                            v2.0</span>
+                    </div>
+                    <h1 class="text-6xl md:text-7xl font-bold tight-tracking leading-[1.1] text-white">
+                        Build &amp; Publish <br /><span class="ai-gradient-text">Professional</span><br />Websites
+                    </h1>
+                    <p class="text-xl text-on-surface-variant max-w-lg leading-relaxed font-normal">
+                        Experience the future of web creation with our AI-powered canvas and lightning-fast global
+                        hosting. No code, just creativity.
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-4">
+                        <button
+                            class="primary-gradient-btn interactive-btn px-8 py-4 rounded-2xl text-white font-bold flex items-center gap-2 text-lg">
+                            Start Building Now
+                            <span class="material-symbols-outlined text-xl">arrow_forward</span>
+                        </button>
+                        <button
+                            class="glass-card interactive-btn px-8 py-4 rounded-3xl text-on-surface font-bold text-lg hover:bg-white/5">
+                            Watch Demo
+                        </button>
+                    </div>
+                </div>
+                <div class="relative group lg:block cursor-pointer">
+                    <div
+                        class="absolute -inset-10 bg-gradient-to-tr from-primary/10 to-secondary/10 blur-[100px] opacity-40 group-hover:opacity-60 transition-opacity">
+                    </div>
+                    <div class="glass-card rounded-3xl p-3 shadow-2xl transform transition-all duration-700">
+                        <img alt="AI Builder Interface" class="rounded-2xl w-full h-auto shadow-inner"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDrC6VK8vlfQy7wORks8XriWc0nwyz_LSKlzeIPk3hsCRgO96kyKZyrTtEeHEHB8aV3JuqGpW4Z0M3w0rB53JeWUceu6-_1qClDqmMa9gW8z-3r9YTiWglNbwQRkIYSZmbcoXANggL23sfHLyNt46HsfHEmEAm9dFh29PaUy_JQLt-2Q_ZuoWGmhvpp0WzZXH4K-V-CYgtY0zFnE94kB6L4Dslq6eH8T-ZeyRHZrgfTtrBNi_wOrOSkBLpAIDKmixkrN4OornaGEA" />
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Trust Section -->
+        <section class="py-24 border-y border-white/5 bg-surface-container-lowest/20">
+            <div class="max-w-container-max mx-auto px-lg">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-xl text-center">
+                    <div class="hover:scale-105 transition-transform cursor-default">
+                        <div class="text-5xl font-bold tight-tracking text-primary mb-2">10k+</div>
+                        <div class="text-xs font-semibold text-on-surface-variant uppercase tracking-[0.2em]">Websites
+                            Created</div>
+                    </div>
+                    <div class="hover:scale-105 transition-transform cursor-default">
+                        <div class="text-5xl font-bold tight-tracking text-tertiary mb-2">98%</div>
+                        <div class="text-xs font-semibold text-on-surface-variant uppercase tracking-[0.2em]">
+                            Satisfaction</div>
+                    </div>
+                    <div
+                        class="col-span-2 md:col-span-2 flex items-center justify-around opacity-30 grayscale contrast-125">
+                        <span
+                            class="text-2xl font-black italic tracking-tighter hover:opacity-100 transition-opacity cursor-pointer">BRAND
+                            A</span>
+                        <span
+                            class="text-2xl font-black italic tracking-tighter hover:opacity-100 transition-opacity cursor-pointer">TECHCORP</span>
+                        <span
+                            class="text-2xl font-black italic tracking-tighter hover:opacity-100 transition-opacity cursor-pointer">NEXTLY</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Features Bento Grid -->
+        <section class="py-24" id="features">
+            <div class="max-w-container-max mx-auto px-lg">
+                <div class="text-center mb-20">
+                    <h2 class="text-5xl font-bold tight-tracking mb-6">Everything you need to <span
+                            class="text-primary">Scale</span></h2>
+                    <p class="text-on-surface-variant text-lg max-w-2xl mx-auto leading-relaxed">Focus on your business,
+                        not the technical hurdles. Our comprehensive suite of AI tools handles the heavy lifting.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div
+                        class="glass-card p-10 rounded-3xl md:col-span-2 flex flex-col md:flex-row gap-10 items-center cursor-pointer group">
+                        <div class="flex-1">
+                            <span
+                                class="material-symbols-outlined text-5xl text-primary mb-6 group-hover:scale-110 transition-transform block">psychology</span>
+                            <h3 class="text-3xl font-bold mb-4 tight-tracking">AI Content Generator</h3>
+                            <p class="text-on-surface-variant leading-relaxed">Generate stunning copy, high-res images,
+                                and entire layouts tailored to your brand personality with a single prompt.</p>
+                        </div>
+                        <div
+                            class="flex-1 w-full bg-surface-container-high/50 rounded-2xl h-56 border border-white/5 flex items-center justify-center backdrop-blur-md relative overflow-hidden">
+                            <span class="text-primary/20 text-4xl font-black tracking-widest uppercase z-10">Preview
+                                AI</span>
+                            <button
+                                class="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity interactive-btn flex items-center justify-center">
+                                <span
+                                    class="bg-primary text-white px-6 py-2 rounded-full text-sm font-bold shadow-xl">Try
+                                    Generator</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="glass-card p-10 rounded-3xl cursor-pointer group">
+                        <span
+                            class="material-symbols-outlined text-5xl text-tertiary mb-6 group-hover:rotate-12 transition-transform block">rocket_launch</span>
+                        <h3 class="text-2xl font-bold mb-4 tight-tracking">No-Code Builder</h3>
+                        <p class="text-on-surface-variant leading-relaxed">Drag, drop, and publish. Pixel-perfect
+                            control without touching a line of CSS.</p>
+                    </div>
+                    <div class="glass-card p-10 rounded-3xl cursor-pointer group">
+                        <span
+                            class="material-symbols-outlined text-5xl text-secondary mb-6 group-hover:translate-y-[-4px] transition-transform block">cloud_done</span>
+                        <h3 class="text-2xl font-bold mb-4 tight-tracking">Global Hosting</h3>
+                        <p class="text-on-surface-variant leading-relaxed">Lightning fast edge networks powered by
+                            global CDNs for sub-second load times.</p>
+                    </div>
+                    <div
+                        class="glass-card p-10 rounded-3xl md:col-span-2 flex flex-col md:flex-row-reverse gap-10 items-center cursor-pointer group">
+                        <div class="flex-1">
+                            <span
+                                class="material-symbols-outlined text-5xl text-primary mb-6 group-hover:scale-110 transition-transform block">query_stats</span>
+                            <h3 class="text-3xl font-bold mb-4 tight-tracking">Built-in Analytics</h3>
+                            <p class="text-on-surface-variant leading-relaxed">Track visitors, conversion rates, and
+                                user behavior directly from your dashboard without external scripts.</p>
+                        </div>
+                        <div
+                            class="flex-1 w-full bg-surface-container-high/50 rounded-2xl h-56 border border-white/5 flex items-center justify-center backdrop-blur-md">
+                            <span class="text-tertiary/20 text-4xl font-black tracking-widest uppercase">Insights</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- How It Works (Timeline) -->
+        <section class="py-24 bg-surface-container-lowest/10 relative overflow-hidden">
+            <div class="max-w-container-max mx-auto px-lg relative z-10">
+                <h2 class="text-5xl font-bold text-center mb-20 tight-tracking">Your Journey to <span
+                        class="text-secondary">Live</span></h2>
+                <div class="relative grid grid-cols-1 md:grid-cols-4 gap-12">
+                    <div class="hidden md:block absolute top-12 left-0 w-full h-[1px] timeline-line opacity-20"></div>
+                    <div class="relative flex flex-col items-center text-center cursor-default group">
+                        <div
+                            class="w-24 h-24 rounded-3xl glass-card flex items-center justify-center mb-8 relative z-10 transition-transform group-hover:scale-110 border-primary/20">
+                            <span class="text-3xl font-bold text-primary">01</span>
+                        </div>
+                        <h4 class="text-xl font-bold mb-3 tight-tracking">Ideate</h4>
+                        <p class="text-on-surface-variant text-sm px-4">Enter your business name and goal into the AI
+                            assistant.</p>
+                    </div>
+                    <div class="relative flex flex-col items-center text-center cursor-default group">
+                        <div
+                            class="w-24 h-24 rounded-3xl glass-card flex items-center justify-center mb-8 relative z-10 transition-transform group-hover:scale-110 border-tertiary/20">
+                            <span class="text-3xl font-bold text-tertiary">02</span>
+                        </div>
+                        <h4 class="text-xl font-bold mb-3 tight-tracking">Generate</h4>
+                        <p class="text-on-surface-variant text-sm px-4">Watch as AI builds your initial structure and
+                            content.</p>
+                    </div>
+                    <div class="relative flex flex-col items-center text-center cursor-default group">
+                        <div
+                            class="w-24 h-24 rounded-3xl glass-card flex items-center justify-center mb-8 relative z-10 transition-transform group-hover:scale-110 border-secondary/20">
+                            <span class="text-3xl font-bold text-secondary">03</span>
+                        </div>
+                        <h4 class="text-xl font-bold mb-3 tight-tracking">Customize</h4>
+                        <p class="text-on-surface-variant text-sm px-4">Fine-tune colors, fonts, and layouts in the
+                            editor.</p>
+                    </div>
+                    <div class="relative flex flex-col items-center text-center cursor-default group">
+                        <div
+                            class="w-24 h-24 rounded-3xl glass-card flex items-center justify-center mb-8 relative z-10 transition-transform group-hover:scale-110 border-white/20">
+                            <span class="text-3xl font-bold text-white">04</span>
+                        </div>
+                        <h4 class="text-xl font-bold mb-3 tight-tracking">Launch</h4>
+                        <p class="text-on-surface-variant text-sm px-4">Connect your domain and go live in just one
+                            click.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Dashboard Showcase -->
+        <section class="py-24">
+            <div class="max-w-container-max mx-auto px-lg">
+                <div class="glass-card rounded-3xl p-8 md:p-12 border-primary/20 relative overflow-hidden">
+                    <div class="absolute -top-24 -right-24 w-96 h-96 bg-primary/10 blur-[100px] rounded-full"></div>
+                    <div class="grid grid-cols-1 lg:grid-cols-4 gap-12 relative z-10">
+                        <div class="lg:col-span-1 space-y-8">
+                            <div class="flex items-center gap-3 text-primary">
+                                <span class="material-symbols-outlined text-3xl">dashboard_customize</span>
+                                <span class="text-xl font-bold tight-tracking">Webslance Pro</span>
+                            </div>
+                            <div class="space-y-3">
+                                <div
+                                    class="p-4 rounded-xl bg-white/5 border border-white/10 text-white font-medium text-sm cursor-pointer hover:bg-white/10 transition-colors">
+                                    Layers Panel</div>
+                                <div
+                                    class="p-4 rounded-xl text-on-surface-variant font-medium text-sm hover:bg-white/5 transition-colors cursor-pointer">
+                                    Style Inspector</div>
+                                <div
+                                    class="p-4 rounded-xl text-on-surface-variant font-medium text-sm hover:bg-white/5 transition-colors cursor-pointer">
+                                    Asset Manager</div>
+                            </div>
+                        </div>
+                        <div
+                            class="lg:col-span-2 bg-background/50 rounded-2xl border border-white/10 p-2 shadow-2xl group cursor-pointer overflow-hidden">
+                            <img alt="Dashboard Interface"
+                                class="w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform duration-700"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQeSSgTh57yY4BzXvkGFI_g9CKLaBF9QfBgv-JNTxYznvBQXk_xeyGKH5Eo1fPi4q7Cnuit4OQGsAesj4Itfi8BlCdNggHxk_4hWBzCVgav9wHF_4Mwm8jW7xhQ3_HTx7LXAtIeA4JhaXqqD7GWi5UOvGkMF27IA504oPXsEArZcLOIl4aW0rkRWcFLGa7Xj9wEzGop8c3xhl5hI02WfoG3uD6aZwaxjI8922KdqKf39L1Ee7dK9KUHP02foSMjjiT6kGS8yTBVRY" />
+                        </div>
+                        <div class="lg:col-span-1 space-y-6">
+                            <div class="glass-card p-6 rounded-2xl space-y-4 border-white/5">
+                                <h5 class="text-primary font-bold text-sm">AI Assistant</h5>
+                                <p class="text-sm leading-relaxed text-on-surface-variant">"I suggest adding a 24px
+                                    margin to this header for better vertical rhythm."</p>
+                                <button
+                                    class="w-full primary-gradient-btn interactive-btn py-3 rounded-xl text-xs font-bold text-white uppercase tracking-wider">Apply
+                                    Change</button>
+                            </div>
+                            <div class="glass-card p-6 rounded-2xl border-white/5">
+                                <h5 class="text-tertiary font-bold text-sm mb-4">Properties</h5>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <div
+                                        class="bg-white/5 p-3 text-[10px] rounded-lg border border-white/5 font-mono cursor-pointer hover:bg-white/10">
+                                        W: 1280px</div>
+                                    <div
+                                        class="bg-white/5 p-3 text-[10px] rounded-lg border border-white/5 font-mono cursor-pointer hover:bg-white/10">
+                                        H: Auto</div>
+                                    <div
+                                        class="bg-white/5 p-3 text-[10px] rounded-lg border border-white/5 font-mono cursor-pointer hover:bg-white/10">
+                                        Flex: Row</div>
+                                    <div
+                                        class="bg-white/5 p-3 text-[10px] rounded-lg border border-white/5 font-mono cursor-pointer hover:bg-white/10">
+                                        Gap: 24px</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Template Marketplace -->
+        <section class="py-24" id="marketplace">
+            <div class="max-w-container-max mx-auto px-lg">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+                    <div>
+                        <h2 class="text-5xl font-bold tight-tracking mb-4">The <span
+                                class="text-tertiary">Marketplace</span></h2>
+                        <p class="text-on-surface-variant text-lg">Start with a foundation crafted by world-class
+                            designers.</p>
+                    </div>
+                    <button
+                        class="text-primary font-bold text-sm border-b-2 border-primary/20 hover:border-primary transition-all pb-1 cursor-pointer active:scale-95">View
+                        all 500+ templates</button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Nexus Portfolio -->
+                    <div class="group relative cursor-pointer">
+                        <div
+                            class="absolute -inset-1 bg-gradient-to-r from-primary to-secondary rounded-[2rem] blur opacity-0 group-hover:opacity-20 transition-opacity duration-500">
+                        </div>
+                        <div class="relative glass-card rounded-3xl overflow-hidden group-hover:-translate-y-2">
+                            <div class="h-56 bg-surface-container overflow-hidden">
+                                <img alt="Nexus Portfolio"
+                                    class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFsWLXIsLrtg41Jw04KH-NFQWRRKjcK9Weaqz81ufbtIrsr5QzfyMy9uODH6o04z1w_ffpCtlWVagCGTY3MWxk8uvXh0Mn6mCnuZUN0xBB8bFdEQmtCBW1SwPu6pWXUTT33mkZIGIcUZAw2rj7jOnv8ErYhfvg8L5AU9hGsrdeMBJL4GnMLDbe_druYX3In-maFOpoZyu_r0t3qF3moebPvX_x14vlqks6tVGtYtUSv1w0IrseuJrF2dzHGPsRicFq2IoGYUCHaS4" />
+                            </div>
+                            <div class="p-8">
+                                <div class="flex justify-between items-center mb-2">
+                                    <h4 class="text-xl font-bold tight-tracking">Nexus Portfolio</h4>
+                                    <span class="text-tertiary flex items-center gap-1 font-bold text-sm"><span
+                                            class="material-symbols-outlined text-sm"
+                                            style="font-variation-settings: 'FILL' 1;">star</span> 4.9</span>
+                                </div>
+                                <p class="text-on-surface-variant text-sm mb-6">Perfect for creatives and studios.</p>
+                                <button
+                                    class="w-full border border-white/10 hover:bg-white/5 py-4 rounded-2xl font-bold text-sm interactive-btn">Live
+                                    Preview</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- CloudSaaS -->
+                    <div class="group relative cursor-pointer">
+                        <div
+                            class="absolute -inset-1 bg-gradient-to-r from-tertiary to-primary rounded-[2rem] blur opacity-0 group-hover:opacity-20 transition-opacity duration-500">
+                        </div>
+                        <div class="relative glass-card rounded-3xl overflow-hidden group-hover:-translate-y-2">
+                            <div class="h-56 bg-surface-container overflow-hidden">
+                                <img alt="CloudSaaS"
+                                    class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2XwWzfPBIiLyPW4fJOqLXJo9HfPISxobjCaGZm4yW9MlLMVwD1XzBuPMqJq-DVrzp430PqBPn78z88j7xVR0DvN6vueeHTY0383obiuPX-GSGFGwWPW5qkgnutHY3Q5bDsJIdbwmqsjDtYDj7-yudenXnH_htP5Z-Jk8T8KKg9QyCMil0178_O9Pdx7zhLj5YOzQT5qYiP7kicfEsPGws-0-pGtdyC-Kaqftdw8E8__9x9JR5Jn2OTsGUn4BZX7eIygekvZ7WkMY" />
+                            </div>
+                            <div class="p-8">
+                                <div class="flex justify-between items-center mb-2">
+                                    <h4 class="text-xl font-bold tight-tracking">CloudSaaS</h4>
+                                    <span class="text-tertiary flex items-center gap-1 font-bold text-sm"><span
+                                            class="material-symbols-outlined text-sm"
+                                            style="font-variation-settings: 'FILL' 1;">star</span> 4.8</span>
+                                </div>
+                                <p class="text-on-surface-variant text-sm mb-6">High-conversion landing pages.</p>
+                                <button
+                                    class="w-full border border-white/10 hover:bg-white/5 py-4 rounded-2xl font-bold text-sm interactive-btn">Live
+                                    Preview</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Vivid Store -->
+                    <div class="group relative cursor-pointer">
+                        <div
+                            class="absolute -inset-1 bg-gradient-to-r from-secondary to-primary rounded-[2rem] blur opacity-0 group-hover:opacity-20 transition-opacity duration-500">
+                        </div>
+                        <div class="relative glass-card rounded-3xl overflow-hidden group-hover:-translate-y-2">
+                            <div class="h-56 bg-surface-container overflow-hidden">
+                                <img alt="Vivid Store"
+                                    class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuzpwgHDZz_n4_b-kTos582HN4oy0oPeYz9X93Qv39PpaQPip8aisPe1CQyx7YW4V5RWwqLESBbwzg3mPf_5ZCs945ICn4Rrv_TvnactGEoYj0Ne9-qXj5WYezrODFP0GAFX1MJ21zAow3krDenpzPxfJWTMCzoEC-7rATWDrNYqtoxgqwnJZRKe2Xn4hnf-sLuYz9YTFZuR1o31VyHdsgRkF-b_X73fdja96yAU9VUBTZhCRBjJJLDUBmjBhwmOF9ZlSlDAUgPG8" />
+                            </div>
+                            <div class="p-8">
+                                <div class="flex justify-between items-center mb-2">
+                                    <h4 class="text-xl font-bold tight-tracking">Vivid Store</h4>
+                                    <span class="text-tertiary flex items-center gap-1 font-bold text-sm"><span
+                                            class="material-symbols-outlined text-sm"
+                                            style="font-variation-settings: 'FILL' 1;">star</span> 5.0</span>
+                                </div>
+                                <p class="text-on-surface-variant text-sm mb-6">Modern e-commerce platform.</p>
+                                <button
+                                    class="w-full border border-white/10 hover:bg-white/5 py-4 rounded-2xl font-bold text-sm interactive-btn">Live
+                                    Preview</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Developer Earn Section -->
+        <section class="py-24 bg-white/[0.02] border-y border-white/5" id="seller">
+            <div class="max-w-container-max mx-auto px-lg grid grid-cols-1 lg:grid-cols-2 gap-xl items-center">
+                <div>
+                    <h2 class="text-5xl font-bold tight-tracking mb-6">Sell Your Themes &amp; <span
+                            class="text-secondary">Earn Big</span></h2>
+                    <p class="text-lg text-on-surface-variant mb-12 leading-relaxed">Join our creator community and
+                        reach thousands of customers worldwide with your designs.</p>
+                    <div class="space-y-8">
+                        <div class="flex items-center gap-6 group cursor-default">
+                            <div
+                                class="w-14 h-14 rounded-2xl bg-secondary/10 flex items-center justify-center text-secondary border border-secondary/20 group-hover:scale-110 transition-transform">
+                                <span class="material-symbols-outlined text-3xl">payments</span>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold tight-tracking">70/30 Revenue Split</h4>
+                                <p class="text-on-surface-variant text-sm">Keep 70% of every sale you make. No hidden
+                                    fees.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-6 group cursor-default">
+                            <div
+                                class="w-14 h-14 rounded-2xl bg-tertiary/10 flex items-center justify-center text-tertiary border border-tertiary/20 group-hover:scale-110 transition-transform">
+                                <span class="material-symbols-outlined text-3xl">verified</span>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold tight-tracking">Global Reach</h4>
+                                <p class="text-on-surface-variant text-sm">Instant visibility to over 100,000 active
+                                    users.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button
+                        class="mt-12 glass-card interactive-btn px-8 py-4 rounded-2xl text-primary font-bold hover:bg-primary/5 shadow-xl shadow-primary/5"
+                        onclick="window.location.href='become-a-seller.html'">Become a Seller</button>
+                </div>
+                <div
+                    class="glass-card p-10 rounded-3xl border-white/10 bg-gradient-to-br from-white/5 to-transparent shadow-2xl cursor-default group">
+                    <div class="space-y-6">
+                        <div
+                            class="flex items-center gap-5 p-5 bg-white/5 rounded-2xl border border-white/5 group-hover:border-primary/20 transition-colors">
+                            <div
+                                class="w-10 h-10 bg-primary/20 rounded-xl flex items-center justify-center font-bold text-primary">
+                                1</div>
+                            <div class="flex-1">
+                                <div class="font-bold text-sm">Upload Your Theme</div>
+                                <div class="text-[10px] uppercase tracking-wider text-on-surface-variant opacity-60">
+                                    Step One</div>
+                            </div>
+                            <span class="material-symbols-outlined text-on-surface-variant/40">upload_file</span>
+                        </div>
+                        <div
+                            class="flex items-center gap-5 p-5 bg-white/5 rounded-2xl border border-white/5 group-hover:border-tertiary/20 transition-colors">
+                            <div
+                                class="w-10 h-10 bg-tertiary/20 rounded-xl flex items-center justify-center font-bold text-tertiary">
+                                2</div>
+                            <div class="flex-1">
+                                <div class="font-bold text-sm">QA Review</div>
+                                <div class="text-[10px] uppercase tracking-wider text-on-surface-variant opacity-60">
+                                    Step Two</div>
+                            </div>
+                            <span class="material-symbols-outlined text-on-surface-variant/40">fact_check</span>
+                        </div>
+                        <div
+                            class="flex items-center gap-5 p-5 bg-white/5 rounded-2xl border border-white/5 group-hover:border-secondary/20 transition-colors">
+                            <div
+                                class="w-10 h-10 bg-secondary/20 rounded-xl flex items-center justify-center font-bold text-secondary">
+                                3</div>
+                            <div class="flex-1">
+                                <div class="font-bold text-sm">Live Global</div>
+                                <div class="text-[10px] uppercase tracking-wider text-on-surface-variant opacity-60">
+                                    Step Three</div>
+                            </div>
+                            <span class="material-symbols-outlined text-on-surface-variant/40">rocket</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Pricing Section -->
+        <section class="py-24" id="pricing">
+            <div class="max-w-container-max mx-auto px-lg">
+                <div class="text-center mb-20">
+                    <h2 class="text-5xl font-bold tight-tracking mb-6">Plans for every <span
+                            class="text-primary">Stage</span></h2>
+                    <p class="text-on-surface-variant text-lg">Transparent pricing with no hidden surprises.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 items-stretch">
+                    <!-- Free -->
+                    <div class="glass-card p-10 rounded-3xl flex flex-col cursor-pointer group">
+                        <div class="mb-10">
+                            <h4 class="text-xl font-bold tight-tracking mb-2 opacity-60">Free</h4>
+                            <div class="text-5xl font-bold tight-tracking">$0<span
+                                    class="text-base font-normal text-on-surface-variant">/mo</span></div>
+                        </div>
+                        <ul class="space-y-4 mb-10 flex-1 text-sm text-on-surface-variant">
+                            <li class="flex items-center gap-3"><span
+                                    class="material-symbols-outlined text-primary text-lg">check_circle</span> 1 Project
+                            </li>
+                            <li class="flex items-center gap-3"><span
+                                    class="material-symbols-outlined text-primary text-lg">check_circle</span> Basic AI
+                                Tools</li>
+                        </ul>
+                        <button
+                            class="w-full border border-white/10 py-4 rounded-2xl font-bold text-sm interactive-btn hover:bg-white/5">Get
+                            Started</button>
+                    </div>
+                    <!-- Starter -->
+                    <div class="glass-card p-10 rounded-3xl flex flex-col cursor-pointer group">
+                        <div class="mb-10">
+                            <h4 class="text-xl font-bold tight-tracking mb-2 opacity-60">Starter</h4>
+                            <div class="text-5xl font-bold tight-tracking">$12<span
+                                    class="text-base font-normal text-on-surface-variant">/mo</span></div>
+                        </div>
+                        <ul class="space-y-4 mb-10 flex-1 text-sm text-on-surface-variant">
+                            <li class="flex items-center gap-3"><span
+                                    class="material-symbols-outlined text-primary text-lg">check_circle</span> Custom
+                                Domain</li>
+                            <li class="flex items-center gap-3"><span
+                                    class="material-symbols-outlined text-primary text-lg">check_circle</span> 5
+                                Projects</li>
+                        </ul>
+                        <button
+                            class="w-full border border-white/10 py-4 rounded-2xl font-bold text-sm interactive-btn hover:bg-white/5">Choose
+                            Starter</button>
+                    </div>
+                    <!-- Pro (Featured) -->
+                    <div
+                        class="glass-card p-10 rounded-3xl flex flex-col relative border-primary/40 shadow-2xl shadow-primary/10 scale-105 z-10 cursor-pointer group">
+                        <div
+                            class="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-black font-bold text-[10px] uppercase tracking-widest px-6 py-2 rounded-full">
+                            Most Popular</div>
+                        <div class="mb-10">
+                            <h4 class="text-xl font-bold tight-tracking mb-2">Pro</h4>
+                            <div class="text-5xl font-bold tight-tracking">$29<span
+                                    class="text-base font-normal text-on-surface-variant">/mo</span></div>
+                        </div>
+                        <ul class="space-y-4 mb-10 flex-1 text-sm text-on-surface-variant">
+                            <li class="flex items-center gap-3"><span
+                                    class="material-symbols-outlined text-primary text-lg">check_circle</span> Priority
+                                Support</li>
+                            <li class="flex items-center gap-3"><span
+                                    class="material-symbols-outlined text-primary text-lg">check_circle</span> Unlimited
+                                Projects</li>
+                            <li class="flex items-center gap-3"><span
+                                    class="material-symbols-outlined text-primary text-lg">check_circle</span> Full AI
+                                Suite</li>
+                        </ul>
+                        <button
+                            class="w-full primary-gradient-btn interactive-btn py-4 rounded-2xl font-bold text-sm text-white">Go
+                            Pro Now</button>
+                    </div>
+                    <!-- Agency -->
+                    <div class="glass-card p-10 rounded-3xl flex flex-col cursor-pointer group">
+                        <div class="mb-10">
+                            <h4 class="text-xl font-bold tight-tracking mb-2 opacity-60">Agency</h4>
+                            <div class="text-5xl font-bold tight-tracking">$99<span
+                                    class="text-base font-normal text-on-surface-variant">/mo</span></div>
+                        </div>
+                        <ul class="space-y-4 mb-10 flex-1 text-sm text-on-surface-variant">
+                            <li class="flex items-center gap-3"><span
+                                    class="material-symbols-outlined text-primary text-lg">check_circle</span> API
+                                Access</li>
+                            <li class="flex items-center gap-3"><span
+                                    class="material-symbols-outlined text-primary text-lg">check_circle</span> Team
+                                Seats</li>
+                        </ul>
+                        <button
+                            class="w-full border border-white/10 py-4 rounded-2xl font-bold text-sm interactive-btn hover:bg-white/5">Contact
+                            Sales</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Final CTA -->
+        <section class="py-32 relative">
+            <div class="max-w-container-max mx-auto px-lg relative z-10">
+                <div
+                    class="glass-card p-16 md:p-24 rounded-3xl border-primary/20 text-center relative overflow-hidden group cursor-default">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-b from-primary/10 to-transparent pointer-events-none group-hover:opacity-100 transition-opacity">
+                    </div>
+                    <h2 class="text-6xl font-bold tight-tracking mb-8 text-white">Ready to Go Live?</h2>
+                    <p class="text-xl text-on-surface-variant max-w-xl mx-auto mb-12 leading-relaxed">Join 10,000+
+                        creators building the web's next big thing. No credit card required to start.</p>
+                    <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                        <button
+                            class="primary-gradient-btn interactive-btn px-10 py-5 rounded-2xl text-xl font-bold text-white shadow-xl shadow-primary/20">Launch
+                            Your Website</button>
+                        <button
+                            class="glass-card interactive-btn px-10 py-5 rounded-2xl text-xl font-bold text-white hover:bg-white/5">Talk
+                            to Support</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-surface-container-lowest py-24 border-t border-white/5">
+        <div class="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-4 gap-xl px-lg">
+            <div class="space-y-6">
+                <div class="flex items-center gap-3 cursor-pointer hover:opacity-80 transition-opacity">
+                    <span class="material-symbols-outlined text-primary text-3xl">auto_awesome</span>
+                    <span class="text-2xl font-bold tight-tracking text-white">Webslance</span>
+                </div>
+                <p class="text-sm text-on-surface-variant leading-relaxed">The AI-first operating system for the modern
+                    web. Built for speed, scale, and soul.</p>
+            </div>
+            <div>
+                <h4 class="text-xs font-bold text-primary uppercase tracking-widest mb-8">Platform</h4>
+                <ul class="space-y-4 text-sm text-on-surface-variant font-medium">
+                    <li><a class="hover:text-white transition-colors cursor-pointer" href="#features">Features</a></li>
+                    <li><a class="hover:text-white transition-colors cursor-pointer" href="#marketplace">Marketplace</a>
+                    </li>
+                    <li><a class="hover:text-white transition-colors cursor-pointer" href="#pricing">Pricing</a></li>
+                    <li><a class="hover:text-secondary transition-colors cursor-pointer" href="#seller">Become a
+                            Seller</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-xs font-bold text-primary uppercase tracking-widest mb-8">Company</h4>
+                <ul class="space-y-4 text-sm text-on-surface-variant font-medium">
+                    <li><a class="hover:text-white transition-colors cursor-pointer" href="#">About Us</a></li>
+                    <li><a class="hover:text-white transition-colors cursor-pointer" href="#">Privacy</a></li>
+                    <li><a class="hover:text-white transition-colors cursor-pointer" href="#">Terms</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-xs font-bold text-primary uppercase tracking-widest mb-8">Subscribe</h4>
+                <div class="flex gap-2">
+                    <input
+                        class="bg-white/5 border border-white/10 rounded-xl px-4 py-3 w-full focus:ring-1 focus:ring-primary focus:border-primary outline-none text-sm transition-all"
+                        placeholder="Email" type="email" />
+                    <button class="primary-gradient-btn interactive-btn px-4 py-3 rounded-xl text-white"><span
+                            class="material-symbols-outlined text-xl">send</span></button>
+                </div>
+                <p class="text-[10px] text-on-surface-variant/40 mt-6 tracking-widest uppercase">© 2024 Webslance AI.
+                    Engineered with Love.</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // Smooth scroll for anchors
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const target = document.querySelector(targetId);
+                if (target) {
+                    // Close drawer if open
+                    document.getElementById('mobile-drawer').classList.add('translate-x-full');
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Mobile Menu Drawer Logic
+        const toggleBtn = document.getElementById('mobile-menu-toggle');
+        const closeBtn = document.getElementById('close-drawer');
+        const drawer = document.getElementById('mobile-drawer');
+
+        toggleBtn.addEventListener('click', () => {
+            drawer.classList.remove('translate-x-full');
+        });
+
+        closeBtn.addEventListener('click', () => {
+            drawer.classList.add('translate-x-full');
+        });
+
+        // Close drawer on background click
+        drawer.addEventListener('click', (e) => {
+            if (e.target === drawer) {
+                drawer.classList.add('translate-x-full');
+            }
+        });
+
+        // Simplified Intersection Observer for elegant reveals
+        const revealOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = entry.target.classList.contains('glass-card') ? 'translateY(0)' : entry.target.style.transform;
+                }
+            });
+        }, revealOptions);
+
+        document.querySelectorAll('.glass-card').forEach(el => {
+            el.style.opacity = '0';
+            // Only apply transform if it's not already handled by another class
+            if (!el.classList.contains('group-hover:-translate-y-2')) {
+                el.style.transform = 'translateY(20px)';
+            }
+            el.style.transition = 'all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1)';
+            revealObserver.observe(el);
+        });
+    </script>
+</body>
+
+</html>
